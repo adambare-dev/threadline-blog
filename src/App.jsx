@@ -87,6 +87,7 @@ function App() {
                 element={
                   <PostDetails
                     Comments={<Comments comments={comments} />}
+                    setComments={setComments}
                     commentsNum={commentsNum}
                     posts={posts}
                     setPosts={setPosts}

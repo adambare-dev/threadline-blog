@@ -11,7 +11,7 @@ import { BiLike } from "react-icons/bi";
 
 import { FaCommentAlt } from "react-icons/fa";
 
-function PostDetails({ Comments, commentsNum, posts, setPosts }) {
+function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
   const [selectedPost, setSelectedPost] = useState(null);
   const { id } = useParams();
 
@@ -27,6 +27,19 @@ function PostDetails({ Comments, commentsNum, posts, setPosts }) {
   const [disLike, setDislike] = useState(false);
   const [resadComnts, setReadComments] = useState(false);
   const [loadingComments, setLoadingComments] = useState(false);
+  //coments Logic
+  const [newComment, setNewComment] = useState("");
+  function addNewComment() {
+    if (newComment.trim() === "") return;
+    const theNewComment = {
+      name: "You",
+      profile: "/pguue",
+      commen: newComment,
+      id: new Date().now,
+    };
+    setComments((prev) => [theNewComment, ...prev]);
+    setNewComment("");
+  }
   function fetchCoomet() {
     setLoadingComments(true);
     new Promise((resolve) => {
@@ -42,19 +55,24 @@ function PostDetails({ Comments, commentsNum, posts, setPosts }) {
 
   const [editId, seteditId] = useState(null);
   const [editText, seteditText] = useState("");
+  const [editedTitle, setEditedTitle] = useState("");
   function editItem(id) {
     const item = posts.find((i) => i.id == id);
     seteditId(id);
     seteditText(item.content);
+    setEditedTitle(item.title);
   }
   function canceEdit() {
     seteditId(null);
     seteditText("");
+    setEditedTitle("");
   }
   function saveChanges() {
     //    const updatedPost = selectedPost.id === editId? {...selectedPost,content: editText};
     const updatedPost = posts.map((p) =>
-      p.id === selectedPost.id ? { ...p, content: editText } : p,
+      p.id === selectedPost.id
+        ? { ...p, title: editedTitle, content: editText }
+        : p,
     );
     setPosts(updatedPost);
     seteditId(null);
@@ -68,7 +86,7 @@ function PostDetails({ Comments, commentsNum, posts, setPosts }) {
           className="mb-6 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-sm font-semibold text-slate-700 shadow-xs transition duration-200 hover:-translate-x-1 hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-600/15 sm:text-base"
           onClick={() => navigate(-1)}
         >
-          &larr; Go ck to posts
+          &larr; Go to posts
         </button>
 
         <section className="relative rounded-2xl border border-slate-200/90 bg-white px-4 py-5 text-slate-900 shadow-xs sm:px-6 sm:py-6">
@@ -77,6 +95,11 @@ function PostDetails({ Comments, commentsNum, posts, setPosts }) {
               {/* Post content */}
               {editId === selectedPost.id ? (
                 <div className="space-y-3">
+                  <input
+                    className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none w-full"
+                    value={editedTitle}
+                    onChange={(e) => setEditedTitle(e.target.value)}
+                  />
                   <textarea
                     name=""
                     id=""
@@ -224,6 +247,21 @@ function PostDetails({ Comments, commentsNum, posts, setPosts }) {
               resadComnts && (
                 <div className="rounded-xl border border-slate-200/80 bg-slate-50 p-4">
                   {Comments}
+                  <section className="flex  gap-2 mt-8">
+                    <input
+                      type="text"
+                      placeholder="Write your comment..."
+                      value={newComment}
+                      onChange={(e) => setNewComment(e.target.value)}
+                      className="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm focus:border-emerald-600 focus:outline-none "
+                    />
+                    <button
+                      className={`border border-slate-300 py-1.5 px-3 rounded-xl font-semibold  transition-transform duration-75 ${newComment ? "hover:bg-emerald-600" : "hover:bg-slate-200"}   ${newComment && "bg-emerald-700 text-white"} cursor-pointer`}
+                      onClick={addNewComment}
+                    >
+                      Send
+                    </button>
+                  </section>
                 </div>
               )
             )}

@@ -40,9 +40,15 @@ function Posts({ posts }) {
                 key={post.id}
                 className="min-w-0 rounded-2xl border border-slate-200/90 bg-white p-5 shadow-xs transition duration-150 hover:border-emerald-300 hover:shadow-sm sm:p-6"
               >
-                <h3 className="mb-3 border-b border-slate-200 pb-2.5 text-xl font-semibold text-slate-900">
-                  {post.title}
-                </h3>
+                <article className="flex flex-col gap-2 mb-3  pb-2.5">
+                  <h3 className=" text-xl font-bold text-slate-900">
+                    {post.title}
+                  </h3>
+                  <div className="flex items-center gap-2">
+                    <p>{post.author}</p>
+                    <small>{post.date}</small>
+                  </div>
+                </article>
 
                 <div>
                   <p className="mb-5 text-base leading-relaxed text-slate-700">
@@ -71,7 +77,7 @@ function Posts({ posts }) {
             className="mx-auto inline-flex cursor-pointer items-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 text-base font-semibold text-slate-700 shadow-xs transition duration-300 hover:-translate-x-1 hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-600/15"
             onClick={() => navigate("/")}
           >
-            &larr; Go ck to Home Page
+            &larr; Go to Home Page
           </button>
         </section>
       </div>
