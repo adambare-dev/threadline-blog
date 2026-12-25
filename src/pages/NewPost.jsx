@@ -6,13 +6,14 @@ function NewPost({ setPosts }) {
   const [dataCreatedPost, setDataCreatedPost] = useState(
     new Date().toLocaleDateString(),
   );
+  const [authorName, setAuthorName] = useState("");
 
   function addNewPost() {
-    if (postTitle === "" || postContent === "") return;
+    if (authorName || postTitle === "" || postContent === "") return;
     const newPost = {
       title: postTitle,
       content: postContent,
-      author: "John doe",
+      author: authorName,
       date: dataCreatedPost,
       likes: 9,
       id: Date.now(),
@@ -21,6 +22,7 @@ function NewPost({ setPosts }) {
     setPostTitle("");
     setPostContent("");
     setDataCreatedPost("");
+    setAuthorName("");
   }
   const navigate = useNavigate();
 
@@ -47,7 +49,17 @@ function NewPost({ setPosts }) {
       </div>
 
       <div className="space-y-5">
-        <div>
+        <div className="space-y-5">
+          <p className="text-left text-sm font-semibold text-slate-700 mb-1.5">
+            Author name:
+          </p>
+          <input
+            type="text"
+            placeholder="Enter your name"
+            value={authorName}
+            onChange={(e) => setAuthorName(e.target.value)}
+            className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 px-4 text-slate-900 placeholder:text-slate-400 transition duration-150 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-600/15"
+          />
           <p className="text-left text-sm font-semibold text-slate-700 mb-1.5">
             Title:
           </p>
@@ -76,6 +88,7 @@ function NewPost({ setPosts }) {
         </div>
         <input
           type="date"
+          placeholder="select publication date"
           className="w-full rounded-xl border border-slate-300 bg-slate-50/50 py-3 px-4 text-slate-900 placeholder:text-slate-400 transition duration-150 focus:border-emerald-600 focus:bg-white focus:outline-none focus:ring-4 focus:ring-emerald-600/15"
           value={dataCreatedPost}
           onChange={(e) => setDataCreatedPost(e.target.value)}

@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
+import { NavLink } from "react-router-dom";
 function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   return (
@@ -37,16 +38,56 @@ function Navbar() {
 
         <ul className="hidden md:flex gap-4">
           <li>
-            <Link to={"/"}>Home</Link>
+            <NavLink
+              to={"/"}
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-blue-400 border-b-2 border-blue-400"
+                  : "font-semibold  text-black"
+              }
+              onClick={() => setIsOpen(false)}
+            >
+              Home
+            </NavLink>
           </li>
           <li>
-            <Link to={"about"}>About</Link>
+            <NavLink
+              to={"about"}
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-blue-400 border-b-2 border-blue-400"
+                  : "font-semibold  text-black"
+              }
+              onClick={() => setIsOpen(false)}
+            >
+              About
+            </NavLink>
           </li>
           <li>
-            <Link to={"posts"}>posts</Link>
+            <NavLink
+              to={"posts"}
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-blue-400 border-b-2 border-blue-400"
+                  : "font-semibold  text-black"
+              }
+              onClick={() => setIsOpen(false)}
+            >
+              Posts
+            </NavLink>
           </li>
           <li>
-            <Link to={"newPost"}>newPost</Link>
+            <NavLink
+              to={"newPost"}
+              className={({ isActive }) =>
+                isActive
+                  ? "font-bold text-blue-400 border-b-2 border-blue-400"
+                  : "font-semibold  text-black"
+              }
+              onClick={() => setIsOpen(false)}
+            >
+              New Post
+            </NavLink>
           </li>
         </ul>
       </nav>

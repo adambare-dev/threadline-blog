@@ -70,7 +70,7 @@ function App() {
   const commentsNum = comments.length;
   useEffect(() => {
     localStorage.setItem("Posts", JSON.stringify(posts));
-    console.log(posts);
+    // console.log(posts);
   }, [posts]);
   return (
     <>

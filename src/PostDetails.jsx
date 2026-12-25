@@ -33,7 +33,7 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
     if (newComment.trim() === "") return;
     const theNewComment = {
       name: "You",
-      profile: "/pguue",
+      profile: null,
       commen: newComment,
       id: new Date().now,
     };
@@ -111,12 +111,14 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
                   ></textarea>
                   <section className="flex items-center gap-2">
                     <button
+                      title="save changes"
                       className="inline-flex cursor-pointer items-center justify-center rounded-xl bg-emerald-700 p-3 text-white shadow-xs transition duration-200 hover:bg-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-600/20"
                       onClick={saveChanges}
                     >
                       <FaRegSave size={18} />
                     </button>
                     <button
+                      title="do you want to camcel the editing"
                       className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-300 bg-white p-3 text-slate-600 transition duration-200 hover:bg-slate-100 hover:text-slate-900"
                       onClick={canceEdit}
                     >
@@ -150,7 +152,7 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
                     </button>
                     <button
                       onClick={() => editItem(selectedPost.id)}
-                      title="Edit this post"
+                      title="Edit the post or the title"
                       className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-slate-50 p-3 text-slate-700 transition duration-200 hover:border-emerald-600 hover:bg-emerald-50 hover:text-emerald-800 focus:outline-none focus:ring-4 focus:ring-emerald-600/15"
                     >
                       <FaRegEdit size={18} />
