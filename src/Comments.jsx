@@ -22,7 +22,7 @@ function Comments({ comments }) {
                   className="h-10 w-10 shrink-0 rounded-full border border-slate-200 object-cover ring-2 ring-emerald-600/10 md:h-12 md:w-12"
                 />
               ) : (
-                <FaUserCircle className="w-10 h-1 text-gray-400" />
+                <FaUserCircle className="w-10 h-10 text-gray-400" />
               )}
               <h3 className="min-w-0 truncate text-lg font-semibold text-slate-900 md:text-xl">
                 {c.name}
