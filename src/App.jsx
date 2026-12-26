@@ -40,38 +40,43 @@ function App() {
       },
     ],
   );
-  const [comments, setComments] = useState([
-    {
-      name: "Ali",
-      profile: "/pexels-andrewperformance1-697509.jpg",
-      commen: "this is very cool right😂",
-      id: 1,
-    },
-    {
-      name: "John doe",
-      profile: "/pexels-anna-nekrashevich-6801642.jpg",
-      commen: "manging the state with useRducer was my most diffucult part😢",
-      id: 2,
-    },
-    {
-      name: "Usama",
-      profile: "/pexels-pixabay-262391.jpg",
-      commen: "very heplful Post",
-      id: 3,
-    },
-    {
-      name: "Amina",
-      profile: "/pexels-divinetechygirl-1181354.jpg",
-      commen: "Tailwind was great chioce",
-      id: 4,
-    },
-  ]);
+  const [comments, setComments] = useState(
+    JSON.parse(localStorage.getItem("comments")) || [
+      {
+        name: "Ali",
+        profile: "/pexels-andrewperformance1-697509.jpg",
+        commen: "this is very cool right😂",
+        id: 1,
+      },
+      {
+        name: "John doe",
+        profile: "/pexels-anna-nekrashevich-6801642.jpg",
+        commen: "manging the state with useRducer was my most diffucult part😢",
+        id: 2,
+      },
+      {
+        name: "Usama",
+        profile: "/pexels-pixabay-262391.jpg",
+        commen: "very heplful Post",
+        id: 3,
+      },
+      {
+        name: "Amina",
+        profile: "/pexels-divinetechygirl-1181354.jpg",
+        commen: "Tailwind was great chioce",
+        id: 4,
+      },
+    ],
+  );
 
   const commentsNum = comments.length;
   useEffect(() => {
     localStorage.setItem("Posts", JSON.stringify(posts));
     // console.log(posts);
   }, [posts]);
+  useEffect(() => {
+    localStorage.setItem("comments", JSON.stringify(comments));
+  }, [comments]);
   return (
     <>
       <div className=" bg-white w-screen relative text-slate-800">

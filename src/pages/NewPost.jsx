@@ -9,7 +9,7 @@ function NewPost({ setPosts }) {
   const [authorName, setAuthorName] = useState("");
 
   function addNewPost() {
-    if (authorName || postTitle === "" || postContent === "") return;
+    if (authorName === "" || postTitle === "" || postContent === "") return;
     const newPost = {
       title: postTitle,
       content: postContent,

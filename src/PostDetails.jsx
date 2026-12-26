@@ -35,7 +35,7 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
       name: "You",
       profile: null,
       commen: newComment,
-      id: new Date().now,
+      id: Date.now(),
     };
     setComments((prev) => [theNewComment, ...prev]);
     setNewComment("");

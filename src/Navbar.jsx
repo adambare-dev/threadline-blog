@@ -92,7 +92,7 @@ function Navbar() {
         </ul>
       </nav>
       {isOpen && (
-        <div className="fixed z-40 inset-0 flex flex-col justify-center items-center bg-slate-950/95">
+        <div className="fixed z-40 inset-0 flex flex-col justify-center items-center bg-slate-950">
           <ul className="flex flex-col gap-4 p-5">
             <li>
               <Link
