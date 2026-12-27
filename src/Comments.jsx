@@ -28,7 +28,7 @@ function Comments({ comments }) {
                 {c.name}
               </h3>
             </article>
-            <p className="break-words text-sm leading-relaxed text-slate-700 md:text-base">
+            <p className="wrap-break-word text-sm leading-relaxed text-slate-700 md:text-base">
               {c.commen}
             </p>
           </div>

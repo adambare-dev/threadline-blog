@@ -14,6 +14,7 @@ import { FaCommentAlt } from "react-icons/fa";
 function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
   const [selectedPost, setSelectedPost] = useState(null);
   const { id } = useParams();
+  const [deletedMessage, setDeletedMessage] = useState(false);
 
   useEffect(() => {
     const post = posts.find((p) => p.id === Number(id));
@@ -39,6 +40,15 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
     };
     setComments((prev) => [theNewComment, ...prev]);
     setNewComment("");
+  }
+  function deletePost(id) {
+    const theNewPosts = posts.filter((p) => p.id !== id);
+    setDeletedMessage(true);
+    setPosts(theNewPosts);
+    setReadComments(false);
+    setTimeout(() => {
+      setDeletedMessage(false);
+    }, 2000);
   }
   function fetchCoomet() {
     setLoadingComments(true);
@@ -143,10 +153,7 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
                     <button
                       title="delete this post"
                       className="inline-flex cursor-pointer items-center justify-center rounded-xl border border-rose-200 bg-rose-50/70 p-3 text-rose-700 transition duration-200 hover:bg-rose-600 hover:text-white focus:outline-none focus:ring-4 focus:ring-rose-500/20"
-                      onClick={() => {
-                        setSelectedPost(null);
-                        setReadComments(false);
-                      }}
+                      onClick={() => deletePost(selectedPost.id)}
                     >
                       <FaTrashAlt size={18} />
                     </button>
@@ -230,6 +237,11 @@ function PostDetails({ Comments, setComments, commentsNum, posts, setPosts }) {
             </div>
           ) : (
             <div>
+              {deletedMessage && (
+                <p className="text-center text-lg text-slate-600 my-4">
+                  This post has been deleted. 🗑️
+                </p>
+              )}
               <p className="my-4 rounded-xl border border-dashed border-slate-300 bg-slate-50 py-6 text-center text-base font-medium text-slate-600">
                 No post
               </p>
